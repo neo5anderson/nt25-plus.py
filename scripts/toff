@@ -1,0 +1,37 @@
+#!/bin/bash
+
+f=uvt
+t=jre
+
+cmd=strip
+
+n=c
+mkdir -p tmp
+
+while [ ".$n" != ".q" ]; do
+  lib=`docker exec $t $cmd 2>&1 | grep -o 'lib[^:]*so[^:]*:'`
+
+  soft=${lib%:}
+  prefix=${soft%.so.*}
+  prefix=${prefix%.so}
+
+  libPath=`docker exec $f fs $prefix.so`
+
+  if [ -n $libPath ]; then
+    file=`basename ./$libPath`
+  fi
+
+  if [[ -n $libPath && -n $file ]]; then
+    ./toff2 $f $libPath $t $soft
+
+    if [ "$file" != "$soft" ]; then
+      mv tmp/$file tmp/$soft
+    fi
+  else
+    echo failed $lib, $prefix, $libPath
+    echo quit?
+    read n
+  fi
+
+done
+

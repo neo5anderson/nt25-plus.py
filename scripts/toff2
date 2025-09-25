@@ -1,0 +1,18 @@
+#!/bin/bash
+
+trans() {
+  bn=`basename $2`
+
+  docker cp $1:$2 tmp/. > /dev/null
+  if [ -e "tmp/$bn" ]; then
+    docker cp tmp/$bn $3:/usr/lib/x86_64-linux-gnu/$4
+    # docker cp tmp/$bn $3:/usr/lib/x86_64-linux-gnu/$4 > /dev/null
+  else
+    echo bad $bn
+  fi
+}
+
+if [ $# -gt 0 ]; then
+  trans $1 $2 $3 $4
+fi
+

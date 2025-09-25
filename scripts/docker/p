@@ -1,0 +1,25 @@
+#!/bin/bash
+
+trans() {
+  for p in '/usr/bin' '/usr/lib/x86_64-linux-gnu' '/lib/x86_64-linux-gnu' '/usr/local/lib/x86_64-linux-gnu' '/usr/local/lib'; do
+    docker cp tt:$p/$1 .
+    if [ $? -eq 0 ]; then
+      echo "find"
+      break
+    fi
+  done
+
+  if [ -e "$1" ]; then
+    # docker cp $1 oo:/root
+    docker cp $1 mvn:/usr/lib/x86_64-linux-gnu/
+  fi
+}
+
+trans $1
+
+# docker cp f1:/usr/lib/x86_64-linux-gnu/$1 . && docker cp $1 uv:/usr/lib/x86_64-linux-gnu/
+# docker cp f1:/usr/local/lib/x86_64-linux-gnu/$1 . && docker cp $1 uv:/usr/lib/x86_64-linux-gnu/
+
+# libdrm.so
+# libdrm.so.2
+# libdrm.so.2.125.0
